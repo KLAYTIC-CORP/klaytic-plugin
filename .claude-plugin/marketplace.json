@@ -1,0 +1,12 @@
+{
+  "name": "klaytic",
+  "owner": { "name": "Klaytic", "url": "https://klaytic.com" },
+  "metadata": { "description": "Klaytic for Claude Code: the Hub connector and the three-stops gate." },
+  "plugins": [
+    {
+      "name": "klaytic",
+      "source": "./klaytic",
+      "description": "Connects Claude Code to your Klaytic Hub and keeps paid video renders behind the three stops a person approves."
+    }
+  ]
+}

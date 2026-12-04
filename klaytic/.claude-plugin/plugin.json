@@ -1,0 +1,10 @@
+{
+  "name": "klaytic",
+  "displayName": "Klaytic",
+  "version": "0.1.0",
+  "description": "Connects Claude Code to your Klaytic Hub (harness.klaytic.com) and keeps paid video renders behind the three stops a person approves: images, voices, sample video.",
+  "author": { "name": "Klaytic", "url": "https://klaytic.com" },
+  "homepage": "https://harness.klaytic.com/setup",
+  "license": "SEE LICENSE IN README.md",
+  "keywords": ["video", "ai-video", "review", "klaytic"]
+}

@@ -1,0 +1,17 @@
+{
+  "description": "Klaytic: a line at the start of each turn when a person marked something on the Hub, and the three-stops gate before a curl call that would start a paid video render.",
+  "hooks": {
+    "UserPromptSubmit": [
+      { "hooks": [ { "type": "mcp_tool", "server": "plugin:klaytic:hub", "tool": "news", "input": {}, "timeout": 5 } ] }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          { "type": "mcp_tool", "if": "Bash(curl *)", "server": "plugin:klaytic:hub", "tool": "gate",
+            "input": { "tool": "${tool_name}", "command": "${tool_input.command}" }, "timeout": 5 }
+        ]
+      }
+    ]
+  }
+}

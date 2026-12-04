@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "hub": { "type": "http", "url": "https://harness.klaytic.com/mcp" }
+  }
+}
