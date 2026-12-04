@@ -1,0 +1,29 @@
+# Hub Watch, outside check: is the Klaytic Hub answering? Runs here because this repo is public (free Actions minutes).
+# A failed run emails the account that last changed this file (GitHub's own failed-workflow notice).
+# The Mac's Hub Watch covers more (backups, disk, errors) but sleeps with the Mac; this one never sleeps.
+# Note: GitHub pauses scheduled workflows after 60 days with no commit to the repo; any plugin sync resets that.
+name: hub-watch
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+permissions: {}
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check both Hub addresses (3 tries each, 20 s apart)
+        run: |
+          set -u
+          bad=""
+          for url in https://harness.klaytic.com/healthz https://up.harness.klaytic.com/healthz; do
+            ok=no
+            for i in 1 2 3; do
+              if curl -fsS -m 15 "$url" | grep -q '"ok":true'; then ok=yes; break; fi
+              sleep 20
+            done
+            echo "$url: $ok"
+            [ "$ok" = yes ] || bad="$bad $url"
+          done
+          if [ -n "$bad" ]; then echo "::error::Klaytic Hub not answering:$bad"; exit 1; fi
